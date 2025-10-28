@@ -1,0 +1,42 @@
+data:
+  type: synthetic                 # Dataset name fpr correct retrieval
+  train_dir: data/synthetic       # Training data root
+  img_size: 32                    # Audio "img" size, corresponding to both mels and time axes
+  nlabels: 10                     # Number of classes in data
+  ngt: True                       # Whether to train with random labels (False is for debug)
+condition:
+  num_k: 10                       # Number of clusters/GANs to instantiate initially
+  conditioning: "embedding_add"   # "embedding_add" for additive conditioning, "unconditional" for single GAN training
+generator:
+  nc: 1                           # Number of channels, 1 for single-channel audio
+discriminator:
+  nc: 1                           # Number of channels, 1 for single-channel audio
+encoder:
+  nc: 1                           # Number of channels, 1 for single-channel audio
+multi_gauss:
+  embed_dim: 10                   # Size of embedding dimension, match num_k for simplicity
+  fix_mean: False                 # False if GAN cluster means should adjust
+  sigma_scalor: 1.1
+  dim_reduce: False
+  reduce_ratio: 0.95
+z_dist:
+  type: gauss                     # Type of distribution to draw noise vector z from
+  dim: 256                        # Size of noise vector
+training:
+  optimizer: adam                 # Optimizer to use for learning (adam by default)
+  lr_g: 0.0001                    # Learning rate for the Generator
+  lr_d: 0.0001                    # Learning rate for the Discriminator
+  lr_q: 0.0001                    # Learning rate for the Encoder
+  beta1: 0.5
+  beta2: 0.9
+  batch_size: 64
+  init_epochs: 5                  # Number of Stage 1 epochs for initialisation training
+  out_dir: output/synthetic32_wavegan_z256_beta0509_50epochs_ngt_10k_add_full_v3/
+  ntest: 15
+  resume: False                   # Whether to resume training from previous run
+acrp:
+  n_epoch: 10                     # Number of Stage 2 epochs (Encoder Training -> CRP -> GAN training)
+  n_q: 64000                      # Number of iterations to train encoder
+  gd_epochs: 5                    # Number of epochs for each round of GAN training in Stage 2
+  cluster_epoch_1: 3
+  cluster_epoch_2: 3

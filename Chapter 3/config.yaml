@@ -1,0 +1,17 @@
+data_root: "data/fuss"   # Root of dataset containing "training" and "validation" folders
+dataset_name: "FUSS"     # Name of dataset for correct logging directory
+batch_size: 4
+max_epochs: 10
+lr: 0.001                # Learning rate for ADAM optimiser
+num_workers: 11          # Number of workers for CPU
+num_devices: 1           # Number of devices (e.g. GPUs) for training
+
+n_fft: 1024              # Length of windowed signal
+hop_length: 512          # Number of samples between adjacent columns (stride)
+n_mels: 128              # Number of mel bins in mel-spectrogram
+depth: 4                 # Number of U-Net down/upsample blocks
+conv_depth: 2            # Number of conv layers in each convolutional block
+axial: True              # Set as True to use axial bottleneck, false for vanilla U-Net
+num_axial_blocks: 2      # Number of axial blocks in bottleneck
+heads: 8                 # Number of attention heads in axial transformer
+base_channels: 64

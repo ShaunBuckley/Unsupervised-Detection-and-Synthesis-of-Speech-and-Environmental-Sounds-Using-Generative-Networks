@@ -1,0 +1,16 @@
+data_root: "data/esc50"       # Root of dataset containing "training" and "validation" folders
+dataset_name: "esc50"         # Name of dataset for correct logging directory
+bce: False                    # Set True to use BCE loss
+batch_size: 8
+epochs: 300
+zero_epochs: 30
+early_stop_patience: 200      # Number of epochs before early stopping
+warmup_epochs: 50             # Number of warmup epochs for KL annealing
+base_channels: 32
+latent_dim: 128
+max_beta: 0.3                 # Max value for beta weighting on KL term
+gamma: 0.1                    # Weighting for classification loss
+classify: True                # Set True to activate classification head and use classification loss
+
+ckpt_path: None               # Provide CKPT path to load for evaluation, otherwise None
+num_samples_per_class: 50     # Number of samples to provide for semi-supervised classification
